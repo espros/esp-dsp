@@ -76,7 +76,7 @@ void update_translation_matrix(dspm::Mat &T_m, bool row, float move_x, float mov
         T_m(3, 0) = move_x;
         T_m(3, 1) = move_y;
         T_m(3, 2) = move_z;
-    } else {                        // update values in 4-th collum, if translation matrix is the first multiplier
+    } else {                        // update values in 4-th column, if translation matrix is the first multiplier
         T_m(0, 3) = move_x;
         T_m(1, 3) = move_y;
         T_m(2, 3) = move_z;
@@ -92,7 +92,7 @@ void update_rotation_matrix(dspm::Mat &T_m, float rot_x, float rot_y, float rot_
     rotation_data(2, 0) = DEG_TO_RAD * rot_z;           // rotation data z
 
     // Create and populate rotation matrix R(3x3). Then inverse it
-    dspm::Mat R = ekf::eul2rotm(rotation_data.data).inverse();
+    dspm::Mat R = ekf::eul2rotm(rotation_data.data).t();
 
     // Enlarge rotation matrix from 3x3 to 4x4
     for (int row = 0; row < R.rows; row++) {            // Copy rotation matrix R(3x3) to transformation matrix T_m(4x4)

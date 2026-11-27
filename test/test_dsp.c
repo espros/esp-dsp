@@ -46,7 +46,7 @@ TEST_CASE("test template", "[dsp][ignore]")
 #define dspm_mult_4x4x1_f32_ansi(data1, data2, data3) dspm_mult_f32_ansi(data1, data2, data3, 4, 4, 1)
 #define dspm_mult_4x4x4_f32_ansi(data1, data2, data3) dspm_mult_f32_ansi(data1, data2, data3, 4, 4, 4)
 
-TEST_CASE("DSP Libary benchmark table", "[dsp]")
+TEST_CASE("DSP Library benchmark table", "[dsp]")
 {
 #ifndef CONFIG_COMPILER_OPTIMIZATION_PERF
     ESP_LOGW(TAG, "WARNING: not optimizing for performance, don't use these benchmark results");
@@ -99,6 +99,8 @@ TEST_CASE("DSP Libary benchmark table", "[dsp]")
     REPORT_HEADER_ESP32S3();
 #elif CONFIG_IDF_TARGET_ESP32P4
     REPORT_HEADER_ESP32P4();
+#elif CONFIG_IDF_TARGET_ESP32S31
+    REPORT_HEADER_ESP32S31();
 #endif
     REPORT_SECTION("**Dot Product**");
     REPORT_BENCHMARK("dsps_dotprod_f32 for N=256 points",

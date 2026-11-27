@@ -89,13 +89,15 @@ void dsps_fft4r_deinit_fc32(void);
  */
 esp_err_t dsps_fft4r_fc32_ansi_(float *data, int N, float *table, int table_size);
 esp_err_t dsps_fft4r_fc32_ae32_(float *data, int N, float *table, int table_size);
+esp_err_t dsps_fft4r_fc32_aes3_(float *data, int N, float *table, int table_size);
 esp_err_t dsps_fft4r_fc32_arp4_(float *data, int N, float *table, int table_size);
 /**@}*/
 // This is workaround because linker generates permanent error when assembler uses
 // direct access to the table pointer
 #define dsps_fft4r_fc32_ansi(data, N) dsps_fft4r_fc32_ansi_(data, N, dsps_fft4r_w_table_fc32, dsps_fft4r_w_table_size)
 #define dsps_fft4r_fc32_ae32(data, N) dsps_fft4r_fc32_ae32_(data, N, dsps_fft4r_w_table_fc32, dsps_fft4r_w_table_size)
-#define dsps_fft4r_fc32_arp4(data, N) dsps_fft4r_fc32_arp4_(data, N, dsps_fft4r_w_table_fc32, dsps_fft4r_w_table_size/N)
+#define dsps_fft4r_fc32_aes3(data, N) dsps_fft4r_fc32_aes3_(data, N, dsps_fft4r_w_table_fc32, dsps_fft4r_w_table_size)
+#define dsps_fft4r_fc32_arp4(data, N) dsps_fft4r_fc32_arp4_(data, N, dsps_fft4r_w_table_fc32, dsps_fft4r_w_table_size/(N))
 
 /**@{*/
 /**
@@ -124,7 +126,7 @@ esp_err_t dsps_bit_rev4r_sc16_ansi(int16_t *data, int N);
  *
  * Convert FFT result of complex FFT for real input to complex output.
  * This function have to be used if FFT used to process real data.
- * This function use tabels inside and can be used only it dsps_fft4r_init_fc32(...) was
+ * This function use tables inside and can be used only it dsps_fft4r_init_fc32(...) was
  * called and FFT4 was initialized.
  * The implementation use ANSI C and could be compiled and run on any platform
  *
@@ -158,6 +160,8 @@ esp_err_t dsps_gen_bitrev4r_table(int N, int step, char *name_ext);
 
 #if (dsps_fft4r_fc32_ae32_enabled == 1)
 #define dsps_fft4r_fc32 dsps_fft4r_fc32_ae32
+#elif (dsps_fft4r_fc32_aes3_enabled == 1)
+#define dsps_fft4r_fc32 dsps_fft4r_fc32_aes3
 #elif (dsps_fft4r_fc32_arp4_enabled == 1)
 #define dsps_fft4r_fc32 dsps_fft4r_fc32_arp4
 #else
